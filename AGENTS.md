@@ -44,6 +44,21 @@ ctest --test-dir build -C Release --output-on-failure
 ./build/Release/RatTrigTests --test-case-prefix="archimedes"
 ```
 
+### xmake (alternative build system)
+
+`xmake.lua` mirrors the CMake targets and is the build used by the `Test w/ XMake` CI job.
+It expects the `fractions-cpp` checkout as a sibling directory (`../fractions-cpp`).
+
+```bash
+xmake f -m release -y                  # configure
+xmake -y                              # build library + tests
+xmake test -v                         # run the doctest suite
+xmake f -m release -y --benchmarks=y  # also build test/benchmark/*.cpp
+xmake install -o staging              # install headers, library, CMake package files
+```
+
+Useful xmake options: `--tests=n`, `--benchmarks=y`, `--native=y` (host CPU tuning; off by default).
+
 ### Code Formatting
 
 ```bash
